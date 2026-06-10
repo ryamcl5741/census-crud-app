@@ -1,0 +1,38 @@
+<div class="container">
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap 
+    align-items-center pt-3 pb-2 mb-3 border-bottom">
+<h2 class="h2">Census List</h2>
+</div>
+ 
+  <div class="table-responsive">
+<table class="table table-bordered">
+<thead>
+<tr>
+<th scope="col">Year</th>
+<th scope="col">Census Taker's Name</th>
+<th scope="col">Number of People</th>
+<th scope="col">State</th>
+<th scope="col">City</th>
+<th scope="col">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let census of Census; let i = index">
+<td>{{census.year}}</td>
+<td>{{census.census_taker_name}}</td>
+<td>{{census.number_of_people}}</td>
+<td>{{census.state}}</td>
+<td>{{census.city}}</td>
+<td class="text-center">
+<button class="btn btn-sm btn-warning me-2"
+              [routerLink]="['/edit-census', census._id]">Edit
+</button>
+<button class="btn btn-sm btn-danger"
+              (click)="onDelete(census._id)">Delete
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
